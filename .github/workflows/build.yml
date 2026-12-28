@@ -1,0 +1,18 @@
+name: build-rpk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip -o svetlyachok-watch.zip
+      - run: npm install && npm run build
+        working-directory: svetlyachok
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svetlyachok-rpk
+          path: svetlyachok/dist/*.rpk
+          if-no-files-found: error
